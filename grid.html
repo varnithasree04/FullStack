@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .parent{
+            display:grid;
+            grid-template-rows: 10% 80% 10%;
+            grid-template-columns: 15% 70% 15%;
+            height: 100vh;
+           }
+           .header{
+            grid-column: 1/4;
+            grid-row: 1/2;
+            background-color: rgb(249, 165, 249);
+            text-align: center;
+           }
+            .leftMenu{
+                grid-column: 1/2;
+                grid-row: 2/3;
+                background-color: rgb(146, 4, 146);
+                text-align: center;
+              }
+            .body{
+                    grid-column: 2/3;
+                    grid-row: 2/3;
+                    background-color: rgb(83, 14, 83);
+                    text-align: center;
+                }
+            .rightMenu{
+                    grid-column: 3/4;
+                    grid-row: 2/3;
+                    background-color: rgb(146, 4, 146);
+                    text-align: center;
+                }
+            .footer{
+                    grid-column: 1/4;
+                    grid-row: 3/4;
+                    background-color: rgb(93, 50, 93);
+                    text-align: center;
+                }
+    </style>
+</head>
+<body>
+    <div class ="parent">
+        <div class ="header">Header</div>
+        <div class ="leftMenu">Left Menu</div>
+        <div class ="body">Body</div>
+        <div class ="rightMenu">Right Menu</div>
+        <div class ="footer">Footer</div>
+    </div>
+</body>
+</html>
