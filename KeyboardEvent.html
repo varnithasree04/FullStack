@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Example for keyboard events</h1>
+    <input type="text" id="myInput" placeholder="Type something here">
+    <script>
+        var input = document.getElementById("myInput");
+        //input.addEventListener("keydown", function(event) {
+           // alert("Key down : " + event.key);
+       // });
+        // input.addEventListener("keyup", function(event) {
+        //     alert("Key up : " + event.key);
+        // });
+        input.addEventListener("keypress", function(event) {
+             alert("Key pressed : " + event.key);
+         });
+
+    </script>
+</body>
+</html>
