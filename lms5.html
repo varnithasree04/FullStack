@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Enrollment System</title>
+</head>
+<body>
+
+    <h2>Online Course Enrollment System</h2>
+
+    <label>Select Department:</label>
+
+    <select id="department">
+        <option value="CSE">CSE</option>
+        <option value="IT">IT</option>
+    </select>
+
+    <button onclick="displayStudents()">Display</button>
+
+    <h3>Filtered Student Records</h3>
+    <div id="records"></div>
+
+    <h3>JavaScript Students</h3>
+    <p id="names"></p>
+
+    <h3>Total Enrolled in JavaScript</h3>
+    <p id="total"></p>
+
+    <script>
+
+    const enrollments = [
+        {studentName:"varnitha", rollNumber:"2600033116", courseName:"JavaScript", department:"CSE", status:"Enrolled"},
+        {studentName:"varun", rollNumber:"2600033117", courseName:"React JS", department:"CSE", status:"Enrolled"},
+        {studentName:"kinnera", rollNumber:"2600033552", courseName:"JavaScript", department:"CSE", status:"Pending"},
+        {studentName:"meghana", rollNumber:"2600040611", courseName:"Python", department:"IT", status:"Enrolled"},
+        {studentName:"koyal", rollNumber:"2600040617", courseName:"Python", department:"IT", status:"Enrolled"}
+    ];
+
+    function displayStudents() {
+
+        let dept = document.getElementById("department").value;
+
+        
+        let filtered = enrollments.filter(
+            s => s.department === dept
+        );
+
+        // Display student records
+        document.getElementById("records").innerHTML =
+            filtered.map(s =>
+                s.studentName + " - " + s.rollNumber +
+                " - " + s.courseName + " - " + s.status
+            ).join("<br>");
+
+        // filter() + map()
+        let jsNames = enrollments
+            .filter(s => s.courseName === "JavaScript")
+            .map(s => s.studentName);
+
+        document.getElementById("names").innerHTML =
+            jsNames.join(", ");
+
+        // reduce()
+        let count = enrollments.reduce((total, s) => {
+            if (s.courseName === "JavaScript" && s.status === "Enrolled") {
+                return total + 1;
+            }
+            return total;
+        }, 0);
+
+        document.getElementById("total").innerHTML = count;
+    }
+
+    displayStudents();
+
+    </script>
+
+</body>
+</html>
